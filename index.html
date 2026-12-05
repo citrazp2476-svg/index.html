@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovelMate — Teman Menulis Novel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="NovelMate beranda">
+        <span class="brand-mark">N</span>
+        <span>novel<span class="brand-light">mate</span></span>
+      </a>
+      <div class="side-label">RUANG KERJA</div>
+      <button class="nav-item active" data-view="chat"><span class="nav-icon">✧</span> Chat dengan AI</button>
+      <button class="nav-item" data-view="review"><span class="nav-icon">▤</span> Evaluasi naskah</button>
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <strong>Setiap cerita punya potensi.</strong>
+        <p>Kembangkan tulisanmu, satu halaman demi satu halaman.</p>
+      </div>
+      <div class="profile">
+        <div class="avatar">P</div>
+        <div><strong>Penulis</strong><small>Ruang menulismu</small></div>
+        <span class="more">···</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">N</span> novel<span class="brand-light">mate</span></div>
+        <div class="breadcrumb">Ruang kerja <span>/</span> <b id="crumb">Chat dengan AI</b></div>
+        <div class="top-actions"><span class="status-dot"></span><span>Asisten siap</span></div>
+      </header>
+
+      <section id="chatView" class="view chat-layout">
+        <div class="welcome">
+          <div class="eyebrow"><span>✦</span> TEMAN MENULIS BERBASIS AI</div>
+          <h1>Ceritamu layak<br><em>berkembang.</em></h1>
+          <p>Diskusikan ide, bangun karakter, dan temukan cara baru untuk membuat novelmu lebih hidup.</p>
+        </div>
+        <div class="chat-card">
+          <div class="chat-heading">
+            <div class="assistant-avatar">✧</div>
+            <div><strong>NovelMate AI</strong><small>Partner diskusi dan editor naskahmu</small></div>
+            <span class="online-pill"><i></i> Online</span>
+          </div>
+          <div id="messages" class="messages" aria-live="polite">
+            <div class="message-row">
+              <div class="assistant-avatar small">✧</div>
+              <div class="bubble-wrap"><div class="bubble assistant-bubble">Halo! Senang bisa menemani proses menulismu. Mau membahas ide cerita, karakter, konflik, atau bagian novel yang sedang kamu kerjakan?</div><span class="time-label">NovelMate AI · baru saja</span></div>
+            </div>
+          </div>
+          <div class="suggestions" id="suggestions">
+            <button class="suggestion">Bantu kembangkan ide cerita</button>
+            <button class="suggestion">Bagaimana membuat karakter kuat?</button>
+            <button class="suggestion">Beri masukan untuk dialogku</button>
+          </div>
+          <form id="chatForm" class="composer">
+            <textarea id="chatInput" rows="1" placeholder="Tulis pesan atau pertanyaanmu..." aria-label="Pesan untuk NovelMate"></textarea>
+            <button class="send-btn" type="submit" aria-label="Kirim pesan">↑</button>
+          </form>
+          <div class="composer-foot">NovelMate dapat membantu memberi saran. Keputusan kreatif tetap milikmu.</div>
+        </div>
+      </section>
+
+      <section id="reviewView" class="view review-layout hidden">
+        <div class="page-intro">
+          <div class="eyebrow"><span>✦</span> RUANG EVALUASI</div>
+          <h1>Kenali kekuatan<br><em>ceritamu.</em></h1>
+          <p>Kirim potongan naskah dan dapatkan masukan yang terarah untuk mengembangkan tulisanmu.</p>
+        </div>
+        <div class="review-grid">
+          <div class="editor-card">
+            <div class="card-title"><div><strong>Naskah novel</strong><small>Tempel tulisan atau pilih file .txt</small></div><span class="step-tag">01 / INPUT</span></div>
+            <textarea id="novelText" class="novel-editor" placeholder="Tempelkan bagian novel yang ingin kamu evaluasi di sini...&#10;&#10;Contoh: Hujan turun sejak sore. Alya berdiri di depan rumah yang sudah lama ia tinggalkan..."></textarea>
+            <div class="editor-bottom">
+              <label class="upload-btn">＋ Unggah .txt <input id="fileInput" type="file" accept=".txt,text/plain" hidden></label>
+              <span id="wordCount">0 kata</span>
+            </div>
+            <div class="focus-title">Fokus feedback</div>
+            <div class="focus-options">
+              <label><input type="checkbox" value="Alur cerita" checked> Alur cerita</label>
+              <label><input type="checkbox" value="Karakter" checked> Karakter</label>
+              <label><input type="checkbox" value="Dialog"> Dialog</label>
+              <label><input type="checkbox" value="Bahasa dan gaya" checked> Bahasa & gaya</label>
+              <label><input type="checkbox" value="Deskripsi"> Deskripsi</label>
+            </div>
+            <button id="reviewBtn" class="primary-btn">Evaluasi naskah <span>→</span></button>
+          </div>
+          <div class="feedback-card">
+            <div class="card-title"><div><strong>Hasil feedback</strong><small>Masukan dari NovelMate AI</small></div><span class="sparkle">✧</span></div>
+            <div id="reviewResult" class="empty-feedback">
+              <div class="empty-icon">✧</div>
+              <strong>Feedback akan muncul di sini</strong>
+              <p>Masukkan naskah, pilih aspek yang ingin ditinjau, lalu klik “Evaluasi naskah”.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer>© 2026 NovelMate <span>•</span> Ruang aman untuk mengembangkan cerita</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
